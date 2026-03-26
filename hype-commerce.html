@@ -1,0 +1,609 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hype Commerce LTD — Online Retail</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #0f0f0f;
+    --paper: #faf9f7;
+    --cream: #f2efe9;
+    --accent: #c8a45a;
+    --accent-dark: #9e7d38;
+    --mid: #6b6560;
+    --border: #e0dbd3;
+    --white: #ffffff;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--paper);
+    color: var(--ink);
+    font-size: 16px;
+    line-height: 1.7;
+  }
+
+  /* NAV */
+  nav {
+    position: sticky; top: 0; z-index: 100;
+    background: var(--paper);
+    border-bottom: 1px solid var(--border);
+    padding: 0 40px;
+    display: flex; align-items: center; justify-content: space-between;
+    height: 68px;
+  }
+  .nav-logo {
+    font-family: 'Playfair Display', serif;
+    font-weight: 900;
+    font-size: 1.35rem;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+    text-decoration: none;
+  }
+  .nav-logo span { color: var(--accent); }
+  .nav-links { display: flex; gap: 32px; list-style: none; }
+  .nav-links a {
+    font-size: 0.85rem;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--mid);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--ink); }
+
+  /* HERO */
+  .hero {
+    background: var(--ink);
+    color: var(--paper);
+    padding: 100px 40px 90px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse at 70% 50%, rgba(200,164,90,0.12) 0%, transparent 60%);
+    pointer-events: none;
+  }
+  .hero-eyebrow {
+    font-size: 0.75rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 20px;
+    display: flex; align-items: center; gap: 10px;
+  }
+  .hero-eyebrow::before {
+    content: '';
+    display: block; width: 30px; height: 1px;
+    background: var(--accent);
+  }
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.6rem, 5vw, 4rem);
+    font-weight: 900;
+    line-height: 1.1;
+    letter-spacing: -0.03em;
+    margin-bottom: 28px;
+  }
+  .hero h1 em {
+    font-style: italic;
+    color: var(--accent);
+  }
+  .hero-desc {
+    color: #b0aba4;
+    font-size: 1.05rem;
+    max-width: 440px;
+    line-height: 1.75;
+  }
+  .hero-card {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 4px;
+    padding: 36px;
+    position: relative;
+    z-index: 1;
+  }
+  .hero-card-title {
+    font-size: 0.7rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 20px;
+  }
+  .hero-card-row {
+    display: flex; flex-direction: column;
+    gap: 14px;
+  }
+  .hero-card-item {
+    display: flex; gap: 14px; align-items: flex-start;
+    padding-bottom: 14px;
+    border-bottom: 1px solid rgba(255,255,255,0.07);
+  }
+  .hero-card-item:last-child { border-bottom: none; padding-bottom: 0; }
+  .hero-card-label {
+    font-size: 0.72rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: #6b6560;
+    min-width: 110px;
+    padding-top: 2px;
+  }
+  .hero-card-value {
+    font-size: 0.9rem;
+    color: var(--paper);
+    font-weight: 400;
+  }
+
+  /* SECTIONS */
+  section { padding: 88px 40px; }
+  .section-tag {
+    font-size: 0.72rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 14px;
+    display: flex; align-items: center; gap: 10px;
+  }
+  .section-tag::before {
+    content: '';
+    display: block; width: 24px; height: 1px;
+    background: var(--accent);
+  }
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.9rem, 3.5vw, 2.8rem);
+    font-weight: 700;
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+    max-width: 580px;
+    margin-bottom: 24px;
+  }
+  .section-body {
+    color: var(--mid);
+    font-size: 1rem;
+    max-width: 600px;
+    line-height: 1.8;
+  }
+
+  /* ABOUT */
+  .about { background: var(--cream); }
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 64px;
+    align-items: start;
+    margin-top: 56px;
+  }
+  .about-detail-card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 32px;
+  }
+  .about-detail-card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+    margin-bottom: 20px;
+    letter-spacing: -0.01em;
+  }
+  .detail-row {
+    display: flex; gap: 16px;
+    padding: 13px 0;
+    border-bottom: 1px solid var(--border);
+    align-items: flex-start;
+  }
+  .detail-row:last-child { border-bottom: none; }
+  .detail-key {
+    font-size: 0.72rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--mid);
+    min-width: 120px;
+    padding-top: 1px;
+  }
+  .detail-val { font-size: 0.9rem; font-weight: 500; color: var(--ink); }
+
+  /* WHAT WE DO */
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 24px;
+    margin-top: 52px;
+  }
+  .service-card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 32px;
+    transition: border-color 0.25s, transform 0.25s;
+  }
+  .service-card:hover {
+    border-color: var(--accent);
+    transform: translateY(-3px);
+  }
+  .service-icon {
+    width: 44px; height: 44px;
+    background: var(--cream);
+    border-radius: 3px;
+    display: flex; align-items: center; justify-content: center;
+    margin-bottom: 20px;
+  }
+  .service-icon i, .service-icon svg {
+    width: 20px; height: 20px;
+    color: var(--accent-dark);
+    stroke: var(--accent-dark);
+  }
+  .service-card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.05rem;
+    margin-bottom: 10px;
+    letter-spacing: -0.01em;
+  }
+  .service-card p { font-size: 0.9rem; color: var(--mid); }
+
+  /* SHIPPING */
+  .shipping { background: var(--cream); }
+  .shipping-cols {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 48px;
+    margin-top: 52px;
+  }
+  .info-block h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+    margin-bottom: 12px;
+  }
+  .info-block p { font-size: 0.92rem; color: var(--mid); line-height: 1.75; }
+  .info-block ul {
+    list-style: none; margin-top: 14px;
+  }
+  .info-block ul li {
+    font-size: 0.9rem;
+    color: var(--mid);
+    padding: 6px 0;
+    border-bottom: 1px solid var(--border);
+    display: flex; gap: 10px;
+  }
+  .info-block ul li::before {
+    content: '→';
+    color: var(--accent);
+    font-size: 0.85rem;
+  }
+
+  /* POLICIES */
+  .policies {
+    background: var(--ink);
+    color: var(--paper);
+  }
+  .policies .section-tag { color: var(--accent); }
+  .policies .section-title { color: var(--paper); max-width: 100%; }
+  .policies-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2px;
+    margin-top: 52px;
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 4px;
+    overflow: hidden;
+  }
+  .policy-card {
+    padding: 36px 32px;
+    background: rgba(255,255,255,0.03);
+    border-right: 1px solid rgba(255,255,255,0.07);
+  }
+  .policy-card:last-child { border-right: none; }
+  .policy-card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+    margin-bottom: 14px;
+    color: var(--accent);
+  }
+  .policy-card p { font-size: 0.88rem; color: #9e9891; line-height: 1.75; }
+
+  /* CONTACT */
+  .contact-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 60px;
+    margin-top: 52px;
+  }
+  .contact-info h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+    margin-bottom: 20px;
+  }
+  .contact-row {
+    display: flex; gap: 16px; align-items: flex-start;
+    padding: 14px 0; border-bottom: 1px solid var(--border);
+    font-size: 0.9rem;
+  }
+  .contact-row:last-child { border-bottom: none; }
+  .contact-label {
+    font-size: 0.7rem; letter-spacing: 0.12em;
+    text-transform: uppercase; color: var(--mid);
+    min-width: 80px; padding-top: 2px;
+  }
+  .contact-val { color: var(--ink); }
+  .contact-val a { color: var(--accent-dark); text-decoration: none; }
+  .contact-val a:hover { text-decoration: underline; }
+
+  /* MARKETS */
+  .markets-badge {
+    display: inline-flex; align-items: center; gap: 10px;
+    background: var(--cream);
+    border: 1px solid var(--border);
+    border-radius: 100px;
+    padding: 10px 22px;
+    font-size: 0.85rem;
+    font-weight: 500;
+    margin-top: 20px;
+    color: var(--ink);
+  }
+  .markets-badge .dot {
+    width: 8px; height: 8px;
+    background: #3dba6f;
+    border-radius: 50%;
+    box-shadow: 0 0 0 3px rgba(61,186,111,0.2);
+  }
+
+  /* FOOTER */
+  footer {
+    background: var(--ink);
+    color: #6b6560;
+    padding: 40px;
+    display: flex; align-items: center; justify-content: space-between;
+    font-size: 0.82rem;
+    flex-wrap: wrap; gap: 16px;
+  }
+  footer strong { color: var(--paper); }
+  .footer-reg {
+    font-size: 0.78rem; color: #4a4542;
+  }
+
+  /* DIVIDER */
+  hr { border: none; border-top: 1px solid var(--border); }
+
+  @media (max-width: 800px) {
+    nav { padding: 0 20px; }
+    .nav-links { display: none; }
+    .hero { grid-template-columns: 1fr; padding: 60px 20px; }
+    section { padding: 60px 20px; }
+    .about-grid, .shipping-cols, .contact-grid { grid-template-columns: 1fr; gap: 32px; }
+    .services-grid, .policies-grid { grid-template-columns: 1fr; }
+    .policy-card { border-right: none; border-bottom: 1px solid rgba(255,255,255,0.07); }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">Hype<span>.</span>Commerce</a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#services">What We Do</a></li>
+    <li><a href="#shipping">Shipping</a></li>
+    <li><a href="#policies">Policies</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div>
+    <div class="hero-eyebrow">Registered in the United Kingdom</div>
+    <h1>Modern <em>retail</em> built for the world.</h1>
+    <p class="hero-desc">Hype Commerce LTD is a UK-registered private limited company delivering quality consumer products to customers across the United Kingdom and international markets.</p>
+  </div>
+  <div class="hero-card">
+    <div class="hero-card-title">Company Registration</div>
+    <div class="hero-card-row">
+      <div class="hero-card-item">
+        <span class="hero-card-label">Legal Name</span>
+        <span class="hero-card-value">Hype Commerce LTD</span>
+      </div>
+      <div class="hero-card-item">
+        <span class="hero-card-label">Entity Type</span>
+        <span class="hero-card-value">Private Limited Company (LTD)</span>
+      </div>
+      <div class="hero-card-item">
+        <span class="hero-card-label">Company No.</span>
+        <span class="hero-card-value">17096373</span>
+      </div>
+      <div class="hero-card-item">
+        <span class="hero-card-label">Jurisdiction</span>
+        <span class="hero-card-value">England & Wales, United Kingdom</span>
+      </div>
+      <div class="hero-card-item">
+        <span class="hero-card-label">Director</span>
+        <span class="hero-card-value">Matheus Alexandre Vaz Alves</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div class="section-tag">Company</div>
+  <h2 class="section-title">Who we are</h2>
+  <p class="section-body">Hype Commerce LTD is a privately owned e-commerce business committed to providing customers with a seamless and reliable online shopping experience. We combine operational efficiency with a customer-first approach to deliver products that meet everyday needs.</p>
+
+  <div class="about-grid">
+    <div>
+      <p style="color:var(--mid); font-size:0.95rem; line-height:1.8;">
+        Founded and operated in the United Kingdom, our company was built on the principles of quality, transparency, and customer satisfaction. We continuously refine our catalog and processes to stay aligned with market trends and customer expectations.
+      </p>
+      <div class="markets-badge">
+        <span class="dot"></span>
+        Serving customers worldwide
+      </div>
+    </div>
+    <div class="about-detail-card">
+      <h3>Registered Details</h3>
+      <div class="detail-row">
+        <span class="detail-key">Legal Name</span>
+        <span class="detail-val">Hype Commerce LTD</span>
+      </div>
+      <div class="detail-row">
+        <span class="detail-key">Company No.</span>
+        <span class="detail-val">17096373</span>
+      </div>
+      <div class="detail-row">
+        <span class="detail-key">Reg. Office</span>
+        <span class="detail-val">Civic House, 156 Great Charles Street Queensway, Birmingham, B3 3HN, United Kingdom</span>
+      </div>
+      <div class="detail-row">
+        <span class="detail-key">Director</span>
+        <span class="detail-val">Matheus Alexandre Vaz Alves</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHAT WE DO -->
+<section id="services">
+  <div class="section-tag">Operations</div>
+  <h2 class="section-title">What we do</h2>
+  <p class="section-body">We operate a streamlined e-commerce business focused on delivering physical consumer goods to a global audience.</p>
+
+  <div class="services-grid">
+    <div class="service-card">
+      <div class="service-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg></div>
+      <h3>Online Storefront</h3>
+      <p>We operate online storefronts for physical consumer goods, offering a curated selection of lifestyle products, home goods, and everyday essentials.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="16.5" y1="9.4" x2="7.5" y2="4.21"/><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg></div>
+      <h3>Order Fulfillment</h3>
+      <p>We manage end-to-end order processing and fulfillment, working with trusted logistics partners to ensure reliable and timely delivery.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/></svg></div>
+      <h3>Customer Support</h3>
+      <p>Our team provides dedicated post-sale assistance, handling inquiries, tracking updates, and ensuring every customer has a positive experience.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg></div>
+      <h3>Returns & After-Sale</h3>
+      <p>We handle returns and refunds in accordance with our policies, ensuring fair and transparent resolution for all customers.</p>
+    </div>
+  </div>
+</section>
+
+<!-- SHIPPING -->
+<section class="shipping" id="shipping">
+  <div class="section-tag">Logistics</div>
+  <h2 class="section-title">Shipping & delivery</h2>
+
+  <div class="shipping-cols">
+    <div class="info-block">
+      <h3>Delivery Process</h3>
+      <p>We process orders promptly and work with reliable logistics partners to ensure timely delivery to customers across the United Kingdom and internationally. Customers receive tracking information once orders are dispatched.</p>
+      <ul>
+        <li>Orders are processed within 1–3 business days</li>
+        <li>Tracking information provided upon dispatch</li>
+        <li>Delivery times vary depending on destination</li>
+        <li>International shipping available worldwide</li>
+      </ul>
+    </div>
+    <div class="info-block">
+      <h3>Supported Markets</h3>
+      <p>We serve customers in the United Kingdom, Brazil, and international markets globally. Our logistics network is designed to reach customers efficiently regardless of location.</p>
+      <ul>
+        <li>United Kingdom — primary market</li>
+        <li>Brazil — active market</li>
+        <li>Europe and international — worldwide shipping</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- POLICIES -->
+<section class="policies" id="policies">
+  <div class="section-tag">Legal</div>
+  <h2 class="section-title">Our Policies</h2>
+
+  <div class="policies-grid">
+    <div class="policy-card">
+      <h3>Refund Policy</h3>
+      <p>Customers may request a return or refund within 30 days of receiving their order. Items must be returned in their original, undamaged condition. Refunds are processed within 5–10 business days of receiving the returned item. Contact our support team to initiate the process.</p>
+    </div>
+    <div class="policy-card">
+      <h3>Privacy Policy</h3>
+      <p>We are committed to protecting your personal data. Information collected is used solely to process orders, improve our services, and communicate with customers. We do not sell, rent, or misuse customer data. All data is handled in accordance with applicable UK data protection regulations.</p>
+    </div>
+    <div class="policy-card">
+      <h3>Terms of Service</h3>
+      <p>By purchasing from or interacting with our store, you agree to our terms and conditions. We reserve the right to update policies, pricing, and product availability. Continued use of our services after changes constitutes acceptance of updated terms.</p>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="section-tag">Get in Touch</div>
+  <h2 class="section-title">Contact us</h2>
+  <p class="section-body">For any questions, order inquiries, or support requests, please reach out to our team. We aim to respond within 1 business day.</p>
+
+  <div class="contact-grid">
+    <div class="contact-info">
+      <h3>Contact Information</h3>
+      <div class="contact-row">
+        <span class="contact-label">Email</span>
+        <span class="contact-val"><a href="mailto:support@hypecommerce.com">support@hypecommerce.com</a></span>
+      </div>
+      <div class="contact-row">
+        <span class="contact-label">Address</span>
+        <span class="contact-val">Civic House, 156 Great Charles Street Queensway, Birmingham, England, B3 3HN, United Kingdom</span>
+      </div>
+      <div class="contact-row">
+        <span class="contact-label">Company</span>
+        <span class="contact-val">Hype Commerce LTD — No. 17096373</span>
+      </div>
+    </div>
+    <div class="contact-info">
+      <h3>Business Hours</h3>
+      <div class="contact-row">
+        <span class="contact-label">Mon–Fri</span>
+        <span class="contact-val">9:00 AM – 6:00 PM (GMT)</span>
+      </div>
+      <div class="contact-row">
+        <span class="contact-label">Saturday</span>
+        <span class="contact-val">10:00 AM – 2:00 PM (GMT)</span>
+      </div>
+      <div class="contact-row">
+        <span class="contact-label">Sunday</span>
+        <span class="contact-val">Closed</span>
+      </div>
+      <div class="contact-row">
+        <span class="contact-label">Response</span>
+        <span class="contact-val">Within 1 business day</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div>
+    <strong>Hype Commerce LTD</strong><br>
+    <span class="footer-reg">Company Number: 17096373 · Registered in England & Wales</span>
+  </div>
+  <div style="text-align:right;">
+    <span>Civic House, 156 Great Charles Street Queensway<br>Birmingham, B3 3HN, United Kingdom</span>
+  </div>
+</footer>
+
+</body>
+</html>
